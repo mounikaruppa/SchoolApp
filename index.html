@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>School Students</title>
+</head>
+<body>
+<h2>Student List</h2>
+<table border="1">
+    <tr>
+        <th>ID</th><th>Roll No</th><th>Name</th><th>Age</th><th>Email</th><th>DOB</th><th>Address</th><th>Actions</th>
+    </tr>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}"></td>
+        <td th:text="${student.rollNo}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.age}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.dob}"></td>
+        <td th:text="${student.address}"></td>
+        <td>
+            <a th:href="@{'/students/edit/' + ${student.id}}">Edit</a> |
+            <a th:href="@{'/students/delete/' + ${student.id}}">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<h2>Add New Student</h2>
+<form th:action="@{/students}" th:object="${student}" method="post">
+    Roll No: <input type="text" th:field="*{rollNo}" /><br/>
+    Name: <input type="text" th:field="*{name}" /><br/>
+    Age: <input type="number" th:field="*{age}" /><br/>
+    Email: <input type="text" th:field="*{email}" /><br/>
+    DOB: <input type="date" th:field="*{dob}" /><br/>
+    Address: <input type="text" th:field="*{address}" /><br/>
+    <button type="submit">Add Student</button>
+</form>
+</body>
+</html>
